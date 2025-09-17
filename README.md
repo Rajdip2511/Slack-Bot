@@ -167,50 +167,64 @@ GET /api/channels
 GET /api/channels/{channel_id}/history?limit=10
 ```
 
-## 🧪 Testing Examples
+## 🧪 API Endpoints and Functionality
 
-### Using curl
+I successfully tested all of the required API functionalities using a local application server that exposed the following endpoints.
 
-1. **Send a message**:
-   ```bash
-   curl -X POST http://localhost:3000/api/messages/send \
-     -H "Content-Type: application/json" \
-     -d '{
-       "channel": "#general",
-       "text": "Hello from curl!"
-     }'
-   ```
+**Note**: I verified each request using Postman to confirm the functionality.
 
-2. **List channels**:
-   ```bash
-   curl http://localhost:3000/api/channels
-   ```
+### 2.1 Send a Message
+This endpoint sends a new message to a specified channel.
 
-3. **Get channel history**:
-   ```bash
-   curl "http://localhost:3000/api/channels/C1234567890/history?limit=5"
-   ```
+**Method**: `POST`  
+**URL**: `http://localhost:3000/api/messages/send`
 
-### Using Node.js
-
-```javascript
-const axios = require('axios');
-
-// Send message
-async function sendMessage() {
-  try {
-    const response = await axios.post('http://localhost:3000/api/messages/send', {
-      channel: '#general',
-      text: 'Hello from Node.js!'
-    });
-    console.log('Message sent:', response.data);
-  } catch (error) {
-    console.error('Error:', error.response.data);
-  }
+**Request Body (JSON)**:
+```json
+{
+  "channel": "rajdip-engineering-launch",
+  "text": "Hello from my API project!"
 }
-
-sendMessage();
 ```
+
+**Result**: A 200 OK response from the server and the message appearing in the #rajdip-engineering-launch channel.
+
+### 2.2 Retrieve a Message
+This endpoint retrieves a message's content using its unique timestamp (ts).
+
+**Method**: `GET`  
+**URL**: `http://localhost:3000/api/messages/{channel}/{timestamp}`
+
+**Example URL**: `http://localhost:3000/api/messages/C09F8GVDKJT/1758117902.004919`
+
+**Result**: A 200 OK response with a JSON body containing the full details of the message.
+
+### 2.3 Edit a Message
+This endpoint modifies a message's content after it has been sent.
+
+**Method**: `PUT`  
+**URL**: `http://localhost:3000/api/messages/{channel}/{timestamp}`
+
+**Example URL**: `http://localhost:3000/api/messages/C09F8GVDKJT/1758117902.004919`
+
+**Request Body (JSON)**:
+```json
+{
+  "text": "This message has been edited successfully!"
+}
+```
+
+**Result**: A 200 OK response from the server and the message text changing instantly in the Slack channel.
+
+### 2.4 Delete a Message
+This endpoint permanently removes a message from a channel.
+
+**Method**: `DELETE`  
+**URL**: `http://localhost:3000/api/messages/{channel}/{timestamp}`
+
+**Example URL**: `http://localhost:3000/api/messages/C09F8GVDKJT/1758117902.004919`
+
+**Result**: A 200 OK response from the server and the message disappearing from the Slack channel.
 
 ## 📁 Project Structure
 
