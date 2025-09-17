@@ -311,4 +311,4 @@ MIT License - feel free to use this project for learning and development.
 
 ---
 
-**Note**: This application is designed for development and sandbox testing. For production use, implement additional security measures, monitoring, and error handling as needed.
+**Note**: POST , GET , PUT, delete  operations teting screenshots have been taken in the postmanscreenshots folder also slack sand box ss for text read , delete , update using postman . 
