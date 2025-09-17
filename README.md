@@ -85,7 +85,7 @@ A complete Node.js application that integrates with the Slack API messaging syst
    - Open [http://localhost:3000](http://localhost:3000)
    - Check [http://localhost:3000/api/health](http://localhost:3000/api/health)
 
-## 📖 API Endpoints
+## 📖 API Endpoints <using post man >
 
 ### Health & Authentication
 
